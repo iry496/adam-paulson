@@ -1,0 +1,501 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type Lang = "en" | "zh";
+
+const content = {
+  en: {
+    nav: [
+      ["About", "about"],
+      ["Expertise", "expertise"],
+      ["Experience", "experience"],
+      ["Research", "research"],
+      ["Education", "education"],
+      ["Contact", "contact"],
+    ],
+    eyebrow: "Automotive Engineering Leader · Long Beach, California",
+    heroTitle: ["Engineering vehicles.", "Resolving the hard problems."],
+    heroText:
+      "Powertrain development, validation, and technical leadership across gasoline, hybrid, and battery-electric platforms.",
+    heroTags: ["Powertrain Validation", "Diagnostics", "Quality Systems"],
+    explore: "Explore my work",
+    contact: "Get in touch",
+    systemState: "SYSTEM STATE",
+    vehicleState: "VALIDATED",
+    live: "LIVE",
+    heroNote: "From test cell to field resolution",
+    aboutLabel: "Profile",
+    aboutTitle: ["Complex systems,", "clear engineering decisions."],
+    aboutBody: [
+      "I am an automotive engineering and product leader with more than 18 years of experience in powertrain development, testing, technical investigation, and quality improvement.",
+      "At Mercedes-Benz Research & Development North America, I lead validation and durability work, investigate prototype vehicle concerns, and translate diagnostic evidence into product improvements across engineering, service, and quality teams.",
+      "My work spans hands-on vehicle systems, calibration and data analysis, regulatory verification, and the cross-functional leadership needed to move a complex issue from first signal to durable resolution.",
+    ],
+    stats: [
+      ["18+", "Years in automotive engineering"],
+      ["17+", "Years at Mercedes-Benz R&D NA"],
+      ["2025", "Inventor & patent filer"],
+    ],
+    expertiseLabel: "Core Expertise",
+    expertiseTitle: ["Where rigor meets", "real-world performance."],
+    expertiseIntro:
+      "Three connected disciplines—built around evidence, repeatable validation, and engineering judgment.",
+    expertise: [
+      {
+        n: "01",
+        title: "Powertrain Development & Validation",
+        text: "Durability campaigns, prototype vehicle investigation, calibration verification, OBD certification support, and hands-on validation across gasoline, hybrid, and BEV platforms.",
+        tags: ["Test Planning", "Durability", "Hybrid & BEV", "OBD / CARB"],
+      },
+      {
+        n: "02",
+        title: "Diagnostics & Root-Cause Analysis",
+        text: "Concern duplication, instrumentation, diagnostic data acquisition, anomaly review, failure-pattern analysis, and technical escalation for difficult field and prototype issues.",
+        tags: ["ETAS INCA", "MATLAB", "CAN Tools", "Field Issues"],
+      },
+      {
+        n: "03",
+        title: "Product Quality & Technical Leadership",
+        text: "Converting field evidence and customer feedback into clear product requirements, corrective actions, design-for-service improvements, and cross-functional decisions.",
+        tags: ["Quality", "Product Lifecycle", "Service", "Team Leadership"],
+      },
+    ],
+    experienceLabel: "Professional Experience",
+    experienceTitle: ["Built in the workshop.", "Proven in the field."],
+    experienceIntro:
+      "A career connecting hands-on technical depth with systems thinking and cross-functional execution.",
+    roles: [
+      {
+        period: "2008 — Present",
+        role: "Senior Development Engineer — Powertrain",
+        org: "Mercedes-Benz Research & Development North America · Long Beach, CA",
+        bullets: [
+          "Lead global powertrain validation and durability programs, coordinating test execution, technical investigation, and resolution across engineering teams.",
+          "Investigate prototype systems, reproduce complex concerns, collect diagnostic data, and support root-cause identification across mechanical and controls domains.",
+          "Support V6 and V8 software calibration, function development, regulatory verification, and hybrid / BEV program work.",
+        ],
+      },
+      {
+        period: "2007 — 2008",
+        role: "EDAC Technical Specialist",
+        org: "Mercedes-Benz USA · Montvale, NJ",
+        bullets: [
+          "Directed high-priority technical escalations for dealer technicians nationwide and translated case evidence into actionable engineering information.",
+          "Tracked replacement rates, failure patterns, and likely root causes to improve repair accuracy and customer outcomes.",
+        ],
+      },
+      {
+        period: "2007",
+        role: "Technical Warranty Claim Analyst",
+        org: "BMW of North America · Woodcliff Lake, NJ",
+        bullets: [
+          "Analyzed warranty claims and inspected returned parts to identify failure modes, production defects, repeat issues, and cost-reduction opportunities.",
+        ],
+      },
+      {
+        period: "1997 — 2005",
+        role: "Automotive Repair Technician",
+        org: "Ken’s Auto Repair · Waterville, NY",
+        bullets: [
+          "Built the hands-on foundation: advanced diagnosis and repair across engine performance, drivability, electrical, and mechanical systems.",
+        ],
+      },
+    ],
+    researchLabel: "Research & Innovation",
+    researchTitle: ["Open evidence for", "next-generation mobility."],
+    researchStatus: "MANUSCRIPT IN PROGRESS",
+    researchName:
+      "Physics-Guided Residual Learning for Open and Transferable Cycle-Level Energy Prediction",
+    researchText:
+      "Co-developing an open benchmark and physics-guided modeling workflow for vehicle energy prediction using public Argonne and EPA data with FASTSim—evaluated across HEV, PHEV, and EV powertrains under vehicle- and cycle-transfer settings.",
+    researchTags: ["Physics-Guided ML", "FASTSim", "Argonne / EPA Data", "HEV · PHEV · EV"],
+    innovationTitle: "Inventor & Patent Filer",
+    innovationText:
+      "Recognized by Mercedes-Benz Research & Development North America in 2025 for invention and patent contribution.",
+    educationLabel: "Education, Certification & Tools",
+    educationTitle: ["Technical depth,", "built over a career."],
+    degrees: [
+      ["2005", "Bachelor of Technology, Automotive Technology", "State University of New York at Morrisville"],
+      ["2003", "Associate in Applied Science, Automotive Technology", "State University of New York at Morrisville"],
+    ],
+    certTitle: "Certifications & Specialized Training",
+    certs: [
+      "ASE Certified Master Automotive Technician",
+      "Bosch Engine Management & Calibration",
+      "Daimler FBS4 · F2 · T1 · High Voltage",
+      "Fay Butler Metal Shaping",
+      "Fay Lincoln TIG Welding",
+      "Tucci Engineering Custom Automobile Building",
+    ],
+    toolsTitle: "Engineering Toolkit",
+    tools: ["ETAS INCA", "MATLAB", "Vediamo / Ecoute", "CAN Flash", "GREDI", "MONACO", "SDS", "ECU Coding"],
+    contactLabel: "Contact",
+    contactTitle: ["Let’s solve the", "next hard problem."],
+    contactText:
+      "Open to conversations about automotive engineering leadership, powertrain validation, vehicle diagnostics, product quality, and next-generation mobility.",
+    email: "Email Adam",
+    linkedin: "LinkedIn",
+    location: "Long Beach, California",
+    footer: "Automotive Engineering · Validation · Diagnostics · Product Quality",
+    languageLabel: "切換成中文",
+    menuLabel: "Open navigation",
+  },
+  zh: {
+    nav: [
+      ["關於", "about"],
+      ["專長", "expertise"],
+      ["經歷", "experience"],
+      ["研究", "research"],
+      ["學歷", "education"],
+      ["聯絡", "contact"],
+    ],
+    eyebrow: "汽車工程領導者 · 加州長灘",
+    heroTitle: ["打造更好的車輛。", "解決最棘手的問題。"],
+    heroText: "橫跨汽油、油電與純電平台的動力系統開發、測試驗證與技術領導。",
+    heroTags: ["動力系統驗證", "車輛診斷", "品質系統"],
+    explore: "探索專業經歷",
+    contact: "與我聯絡",
+    systemState: "系統狀態",
+    vehicleState: "驗證完成",
+    live: "運行中",
+    heroNote: "從測試台架到現場問題解決",
+    aboutLabel: "專業簡介",
+    aboutTitle: ["複雜系統，", "清楚的工程決策。"],
+    aboutBody: [
+      "我是擁有超過 18 年經驗的汽車工程與產品領導者，專精於動力系統開發、測試、技術調查與品質改善。",
+      "在 Mercedes-Benz Research & Development North America，我負責驗證與耐久測試、原型車問題調查，並將診斷證據轉化為工程、服務及品質團隊能執行的產品改善。",
+      "我的工作涵蓋實車系統、標定與資料分析、法規驗證，以及推動複雜問題從第一個訊號走向長期解決方案所需的跨部門領導。",
+    ],
+    stats: [
+      ["18+", "汽車工程年資"],
+      ["17+", "Mercedes-Benz 北美研發年資"],
+      ["2025", "發明人與專利申請者"],
+    ],
+    expertiseLabel: "核心專長",
+    expertiseTitle: ["嚴謹驗證，", "真實道路表現。"],
+    expertiseIntro: "三個相互連結的領域，共同建立在證據、可重複驗證與工程判斷之上。",
+    expertise: [
+      {
+        n: "01",
+        title: "動力系統開發與驗證",
+        text: "涵蓋汽油、油電與純電平台的耐久測試、原型車調查、標定驗證、OBD 認證支援及實車驗證。",
+        tags: ["測試規劃", "耐久驗證", "油電與純電", "OBD / CARB"],
+      },
+      {
+        n: "02",
+        title: "診斷與根因分析",
+        text: "問題重現、儀器量測、診斷資料擷取、異常審查、失效模式分析，以及棘手現場與原型車問題的技術升級處理。",
+        tags: ["ETAS INCA", "MATLAB", "CAN 工具", "現場問題"],
+      },
+      {
+        n: "03",
+        title: "產品品質與技術領導",
+        text: "將現場證據與客戶回饋轉化為清楚的產品需求、矯正措施、可維修性設計改善與跨部門決策。",
+        tags: ["品質", "產品生命週期", "售後服務", "團隊領導"],
+      },
+    ],
+    experienceLabel: "專業經歷",
+    experienceTitle: ["源自維修現場，", "驗證於真實世界。"],
+    experienceIntro: "一段將扎實動手能力、系統思考與跨部門執行力串連起來的職涯。",
+    roles: [
+      {
+        period: "2008 — 至今",
+        role: "資深開發工程師 — 動力系統",
+        org: "Mercedes-Benz Research & Development North America · 加州長灘",
+        bullets: [
+          "領導全球動力系統驗證與耐久計畫，協調測試執行、技術調查與跨工程團隊問題解決。",
+          "調查原型系統、重現複雜問題、蒐集診斷資料，並支援機械與控制領域的根因辨識。",
+          "支援 V6、V8 軟體標定、功能開發、法規驗證，以及油電與純電車專案。",
+        ],
+      },
+      {
+        period: "2007 — 2008",
+        role: "EDAC 技術專員",
+        org: "Mercedes-Benz USA · 紐澤西州 Montvale",
+        bullets: [
+          "處理全美經銷商最高優先級技術升級案件，並將案例證據轉化為可執行的工程資訊。",
+          "追蹤零件更換率、失效模式與可能根因，改善維修準確度與客戶成果。",
+        ],
+      },
+      {
+        period: "2007",
+        role: "技術保固索賠分析師",
+        org: "BMW of North America · 紐澤西州 Woodcliff Lake",
+        bullets: ["分析保固索賠與退回零件，辨識失效模式、生產品質缺陷、重複問題及成本改善機會。"],
+      },
+      {
+        period: "1997 — 2005",
+        role: "汽車維修技師",
+        org: "Ken’s Auto Repair · 紐約州 Waterville",
+        bullets: ["建立扎實的動手基礎：涵蓋引擎性能、操駕、電系與機械系統的進階診斷及維修。"],
+      },
+    ],
+    researchLabel: "研究與創新",
+    researchTitle: ["開放證據，", "推動次世代移動。"],
+    researchStatus: "論文撰寫中",
+    researchName: "以物理引導殘差學習建立開放、可遷移的循環層級車輛能耗預測",
+    researchText:
+      "共同開發以公開 Argonne 與 EPA 資料及 FASTSim 為基礎的開放基準與物理引導建模流程，並於 HEV、PHEV、EV 動力系統上評估跨車型與跨循環的遷移表現。",
+    researchTags: ["物理引導機器學習", "FASTSim", "Argonne / EPA 資料", "HEV · PHEV · EV"],
+    innovationTitle: "發明人與專利申請者",
+    innovationText: "2025 年獲 Mercedes-Benz Research & Development North America 認可其發明與專利貢獻。",
+    educationLabel: "學歷、認證與工具",
+    educationTitle: ["以一段職涯，", "累積技術深度。"],
+    degrees: [
+      ["2005", "汽車技術學士", "紐約州立大學 Morrisville 分校"],
+      ["2003", "汽車技術應用科學副學士", "紐約州立大學 Morrisville 分校"],
+    ],
+    certTitle: "專業認證與訓練",
+    certs: [
+      "ASE 認證汽車維修大師技師",
+      "Bosch 引擎管理與標定",
+      "Daimler FBS4 · F2 · T1 · 高壓系統",
+      "Fay Butler 金屬成形",
+      "Fay Lincoln TIG 焊接",
+      "Tucci Engineering 客製車打造",
+    ],
+    toolsTitle: "工程工具",
+    tools: ["ETAS INCA", "MATLAB", "Vediamo / Ecoute", "CAN Flash", "GREDI", "MONACO", "SDS", "ECU 編碼"],
+    contactLabel: "聯絡",
+    contactTitle: ["一起解決下一個", "棘手問題。"],
+    contactText: "歡迎交流汽車工程領導、動力系統驗證、車輛診斷、產品品質與次世代移動技術。",
+    email: "寄信給 Adam",
+    linkedin: "LinkedIn",
+    location: "美國加州長灘",
+    footer: "汽車工程 · 驗證 · 診斷 · 產品品質",
+    languageLabel: "Switch to English",
+    menuLabel: "開啟導覽選單",
+  },
+} as const;
+
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
+}
+
+export default function Home() {
+  const [lang, setLang] = useState<Lang>("en");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const t = content[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
+  }, [lang]);
+
+  return (
+    <main id="top">
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Adam Paulson — home">
+          <span className="brand-mark">AP</span>
+          <span>Adam Paulson</span>
+        </a>
+
+        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Primary navigation">
+          {t.nav.map(([label, id]) => (
+            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <button
+            className="language-toggle"
+            type="button"
+            onClick={() => setLang(lang === "en" ? "zh" : "en")}
+            aria-label={t.languageLabel}
+          >
+            <span className={lang === "en" ? "active" : ""}>EN</span>
+            <i>/</i>
+            <span className={lang === "zh" ? "active" : ""}>中文</span>
+          </button>
+          <button
+            className={menuOpen ? "menu-toggle is-open" : "menu-toggle"}
+            type="button"
+            aria-label={t.menuLabel}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </header>
+
+      <section className="hero section-shell" aria-labelledby="hero-heading">
+        <div className="hero-copy">
+          <p className="eyebrow"><span />{t.eyebrow}</p>
+          <h1 id="hero-heading">
+            {t.heroTitle[0]}
+            <em>{t.heroTitle[1]}</em>
+          </h1>
+          <p className="hero-text">{t.heroText}</p>
+          <div className="tag-row">
+            {t.heroTags.map((tag) => <span key={tag}>{tag}</span>)}
+          </div>
+          <div className="button-row">
+            <a className="button button-primary" href="#expertise">{t.explore}<Arrow /></a>
+            <a className="button button-ghost" href="#contact">{t.contact}</a>
+          </div>
+        </div>
+
+        <div className="hero-instrument" aria-label={t.heroNote}>
+          <div className="instrument-grid" />
+          <div className="dial dial-outer"><span /></div>
+          <div className="dial dial-mid"><span /></div>
+          <div className="dial dial-inner">
+            <div className="status-dot" />
+            <small>{t.systemState}</small>
+            <strong>{t.vehicleState}</strong>
+            <span className="live-state">{t.live}</span>
+          </div>
+          <div className="instrument-caption">
+            <span>ICE</span><i />
+            <span>HYBRID</span><i />
+            <span>BEV</span>
+          </div>
+        </div>
+        <div className="hero-index">AP / 01</div>
+      </section>
+
+      <section className="profile section-shell" id="about">
+        <div className="section-heading">
+          <p className="section-label">{t.aboutLabel}</p>
+          <h2>{t.aboutTitle[0]} <em>{t.aboutTitle[1]}</em></h2>
+        </div>
+        <div className="profile-layout">
+          <div className="profile-rule"><span>18+</span><i /></div>
+          <div className="profile-copy">
+            {t.aboutBody.map((p) => <p key={p}>{p}</p>)}
+          </div>
+        </div>
+        <div className="stats-grid">
+          {t.stats.map(([value, label]) => (
+            <div className="stat" key={label}>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="expertise section-shell" id="expertise">
+        <div className="section-heading split-heading">
+          <div>
+            <p className="section-label">{t.expertiseLabel}</p>
+            <h2>{t.expertiseTitle[0]} <em>{t.expertiseTitle[1]}</em></h2>
+          </div>
+          <p>{t.expertiseIntro}</p>
+        </div>
+        <div className="expertise-grid">
+          {t.expertise.map((item) => (
+            <article className="expertise-card" key={item.n}>
+              <div className="card-top"><span>{item.n}</span><i /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <div className="card-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="experience section-shell" id="experience">
+        <div className="section-heading split-heading">
+          <div>
+            <p className="section-label">{t.experienceLabel}</p>
+            <h2>{t.experienceTitle[0]} <em>{t.experienceTitle[1]}</em></h2>
+          </div>
+          <p>{t.experienceIntro}</p>
+        </div>
+        <div className="timeline">
+          {t.roles.map((role, index) => (
+            <article className="timeline-item" key={role.period + role.role}>
+              <div className="timeline-meta">
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <time>{role.period}</time>
+              </div>
+              <div className="timeline-content">
+                <h3>{role.role}</h3>
+                <p className="org">{role.org}</p>
+                <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="research section-shell" id="research">
+        <div className="section-heading">
+          <p className="section-label">{t.researchLabel}</p>
+          <h2>{t.researchTitle[0]} <em>{t.researchTitle[1]}</em></h2>
+        </div>
+        <div className="research-grid">
+          <article className="research-feature">
+            <div className="research-kicker"><span>{t.researchStatus}</span><i>R / 01</i></div>
+            <h3>{t.researchName}</h3>
+            <p>{t.researchText}</p>
+            <div className="research-tags">{t.researchTags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            <div className="energy-trace" aria-hidden="true">
+              {Array.from({ length: 24 }).map((_, i) => <i key={i} style={{ height: `${18 + ((i * 17) % 54)}%` }} />)}
+            </div>
+          </article>
+          <article className="innovation-card">
+            <span className="award-year">2025</span>
+            <div className="patent-mark"><span>IP</span></div>
+            <h3>{t.innovationTitle}</h3>
+            <p>{t.innovationText}</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="education section-shell" id="education">
+        <div className="section-heading split-heading">
+          <div>
+            <p className="section-label">{t.educationLabel}</p>
+            <h2>{t.educationTitle[0]} <em>{t.educationTitle[1]}</em></h2>
+          </div>
+        </div>
+        <div className="education-grid">
+          <div className="degree-list">
+            {t.degrees.map(([year, degree, school]) => (
+              <article key={degree}>
+                <span>{year}</span>
+                <div><h3>{degree}</h3><p>{school}</p></div>
+              </article>
+            ))}
+          </div>
+          <div className="training-block">
+            <h3>{t.certTitle}</h3>
+            <div className="training-list">{t.certs.map((cert) => <span key={cert}>{cert}</span>)}</div>
+          </div>
+          <div className="tools-block">
+            <h3>{t.toolsTitle}</h3>
+            <div className="tool-cloud">{t.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact section-shell" id="contact">
+        <div className="contact-panel">
+          <div>
+            <p className="section-label">{t.contactLabel}</p>
+            <h2>{t.contactTitle[0]} <em>{t.contactTitle[1]}</em></h2>
+            <p className="contact-text">{t.contactText}</p>
+          </div>
+          <div className="contact-actions">
+            <a href="mailto:apaul3129@gmail.com">{t.email}<Arrow /></a>
+            <a href="https://www.linkedin.com/in/adam-paulson-a8390049" target="_blank" rel="noreferrer">{t.linkedin}<Arrow /></a>
+            <span>{t.location}</span>
+          </div>
+          <div className="contact-watermark">AP</div>
+        </div>
+      </section>
+
+      <footer className="footer section-shell">
+        <a className="brand" href="#top"><span className="brand-mark">AP</span><span>Adam Paulson</span></a>
+        <p>{t.footer}</p>
+        <span>© {new Date().getFullYear()}</span>
+      </footer>
+    </main>
+  );
+}
