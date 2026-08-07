@@ -68,8 +68,8 @@ const content = {
       n: "P / 01",
       status: "RESTORATION COMPLETE",
       kicker: "From bare metal to a road-ready icon.",
-      title: "Tiffany Thunderbird — Rebuilt by Hand",
-      text: "Adam rebuilt this classic Ford Thunderbird one system at a time—restoring the body, refreshing the chassis and suspension, aligning every panel, and bringing its signature Tiffany-blue finish and chrome details back to life. The result is more than a restored car; it is craftsmanship made tangible.",
+      title: "Classic Thunderbird — Rebuilt by Hand",
+      text: "Adam rebuilt this classic Ford Thunderbird one system at a time—restoring the body, refreshing the chassis and suspension, aligning every panel, and bringing its turquoise finish and chrome details back to life. The result is more than a restored car; it is craftsmanship made tangible.",
       tags: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension", "Final Assembly"],
       images: [
         {
@@ -485,7 +485,7 @@ export default function Home() {
               {t.featuredProject.tags.map((tag) => <span key={tag}>{tag}</span>)}
             </div>
           </div>
-          <div className="project-feature__gallery" aria-label="Tiffany Thunderbird restoration gallery">
+          <div className="project-feature__gallery" aria-label="Classic Thunderbird restoration gallery">
             {t.featuredProject.images.map((image, index) => (
               <figure className={index === 0 ? "project-feature__image project-feature__image--main" : "project-feature__image"} key={image.src}>
                 <img src={image.src} alt={image.alt} />

@@ -32,7 +32,7 @@ test("server-renders Adam Paulson's English portfolio", async () => {
   assert.match(html, /Adam Paulson/);
   assert.match(html, /Automotive Engineering Leader/);
   assert.match(html, /Selected Projects/);
-  assert.match(html, /Tiffany Thunderbird — Rebuilt by Hand/);
+  assert.match(html, /Classic Thunderbird — Rebuilt by Hand/);
   assert.match(html, /From bare metal to a road-ready icon/);
   assert.match(html, /Global Powertrain Durability &amp; Validation/);
   assert.match(html, /src="\.\/adam-banner\.png"/);
