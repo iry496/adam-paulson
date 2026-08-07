@@ -373,13 +373,13 @@ export default function Home() {
         <div className="scroll-drive__track" ref={driveTrackRef}>
           <span className="scroll-drive__line" />
           <span className="scroll-drive__trail" ref={driveTrailRef} />
-          <img className="scroll-drive__car" ref={driveCarRef} src="/sports-car.png" alt="" />
+          <img className="scroll-drive__car" ref={driveCarRef} src="./sports-car.png" alt="" />
         </div>
         <span className="scroll-drive__label scroll-drive__label--finish">FINISH</span>
       </div>
 
       <section className="top-banner" aria-label="Adam Paulson — Automotive Engineering, Validation, and Diagnostics">
-        <img src="/adam-banner.png" alt="Adam Paulson — Automotive Engineering, Validation, and Diagnostics" />
+        <img src="./adam-banner.png" alt="Adam Paulson — Automotive Engineering, Validation, and Diagnostics" />
       </section>
 
       <section className="hero section-shell" aria-labelledby="hero-heading">
