@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-type Lang = "en" | "zh";
+import { useState } from "react";
 
 const content = {
   en: {
     nav: [
       ["About", "about"],
       ["Expertise", "expertise"],
+      ["Projects", "projects"],
       ["Experience", "experience"],
       ["Research", "research"],
       ["Education", "education"],
@@ -59,6 +58,33 @@ const content = {
         title: "Product Quality & Technical Leadership",
         text: "Converting field evidence and customer feedback into clear product requirements, corrective actions, design-for-service improvements, and cross-functional decisions.",
         tags: ["Quality", "Product Lifecycle", "Service", "Team Leadership"],
+      },
+    ],
+    projectsLabel: "Selected Projects",
+    projectsTitle: ["Engineering work,", "measured by outcomes."],
+    projectsIntro:
+      "Representative programs spanning test execution, electrified powertrains, and open energy-modeling research.",
+    projects: [
+      {
+        n: "P / 01",
+        status: "VALIDATION PROGRAM",
+        title: "Global Powertrain Durability & Validation",
+        text: "Led test planning, vehicle execution, anomaly investigation, and cross-functional issue resolution for global powertrain programs—connecting repeatable test evidence to production-quality decisions.",
+        tags: ["Durability", "Prototype Vehicles", "Root Cause", "Global Programs"],
+      },
+      {
+        n: "P / 02",
+        status: "ELECTRIFIED SYSTEMS",
+        title: "Hybrid & Battery-Electric Powertrain Development",
+        text: "Supported development and validation across hybrid and BEV platforms, combining high-voltage training, system-level diagnostics, calibration verification, and field-focused technical problem solving.",
+        tags: ["Hybrid", "BEV", "High Voltage", "System Integration"],
+      },
+      {
+        n: "P / 03",
+        status: "OPEN RESEARCH",
+        title: "Transferable Vehicle Energy Prediction",
+        text: "Co-developing a physics-guided residual-learning workflow using public Argonne and EPA data with FASTSim to benchmark energy prediction across HEV, PHEV, and EV platforms.",
+        tags: ["Physics-Guided ML", "FASTSim", "Public Data", "HEV · PHEV · EV"],
       },
     ],
     experienceLabel: "Professional Experience",
@@ -274,13 +300,8 @@ function Arrow() {
 }
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
-  const t = content[lang];
-
-  useEffect(() => {
-    document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
-  }, [lang]);
+  const t = content.en;
 
   return (
     <main id="top">
@@ -300,16 +321,6 @@ export default function Home() {
 
         <div className="header-actions">
           <button
-            className="language-toggle"
-            type="button"
-            onClick={() => setLang(lang === "en" ? "zh" : "en")}
-            aria-label={t.languageLabel}
-          >
-            <span className={lang === "en" ? "active" : ""}>EN</span>
-            <i>/</i>
-            <span className={lang === "zh" ? "active" : ""}>中文</span>
-          </button>
-          <button
             className={menuOpen ? "menu-toggle is-open" : "menu-toggle"}
             type="button"
             aria-label={t.menuLabel}
@@ -321,6 +332,10 @@ export default function Home() {
           </button>
         </div>
       </header>
+
+      <section className="top-banner" aria-label="Adam Paulson — Automotive Engineering, Validation, and Diagnostics">
+        <img src="/adam-banner.png" alt="Adam Paulson — Automotive Engineering, Validation, and Diagnostics" />
+      </section>
 
       <section className="hero section-shell" aria-labelledby="hero-heading">
         <div className="hero-copy">
@@ -336,23 +351,6 @@ export default function Home() {
           <div className="button-row">
             <a className="button button-primary" href="#expertise">{t.explore}<Arrow /></a>
             <a className="button button-ghost" href="#contact">{t.contact}</a>
-          </div>
-        </div>
-
-        <div className="hero-instrument" aria-label={t.heroNote}>
-          <div className="instrument-grid" />
-          <div className="dial dial-outer"><span /></div>
-          <div className="dial dial-mid"><span /></div>
-          <div className="dial dial-inner">
-            <div className="status-dot" />
-            <small>{t.systemState}</small>
-            <strong>{t.vehicleState}</strong>
-            <span className="live-state">{t.live}</span>
-          </div>
-          <div className="instrument-caption">
-            <span>ICE</span><i />
-            <span>HYBRID</span><i />
-            <span>BEV</span>
           </div>
         </div>
         <div className="hero-index">AP / 01</div>
@@ -394,6 +392,27 @@ export default function Home() {
               <h3>{item.title}</h3>
               <p>{item.text}</p>
               <div className="card-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="projects section-shell" id="projects">
+        <div className="section-heading split-heading">
+          <div>
+            <p className="section-label">{t.projectsLabel}</p>
+            <h2>{t.projectsTitle[0]} <em>{t.projectsTitle[1]}</em></h2>
+          </div>
+          <p>{t.projectsIntro}</p>
+        </div>
+        <div className="projects-grid">
+          {t.projects.map((project) => (
+            <article className="project-card" key={project.n}>
+              <div className="project-meta"><span>{project.n}</span><i>{project.status}</i></div>
+              <div className="project-gauge" aria-hidden="true"><span /></div>
+              <h3>{project.title}</h3>
+              <p>{project.text}</p>
+              <div className="card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </article>
           ))}
         </div>

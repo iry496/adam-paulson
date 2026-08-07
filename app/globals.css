@@ -71,35 +71,33 @@ button { color: inherit; font: inherit; }
 .nav a { color: var(--muted); font-size: 13px; transition: color 180ms ease; }
 .nav a:hover, .nav a:focus-visible { color: var(--ink); }
 .header-actions { display: flex; align-items: center; gap: 18px; }
-.language-toggle {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--faint);
-  cursor: pointer;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-}
-.language-toggle .active { color: var(--orange); }
-.language-toggle i { opacity: 0.4; font-style: normal; }
 .menu-toggle { display: none; border: 0; background: none; }
+
+.top-banner {
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #05080b;
+  line-height: 0;
+}
+.top-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
 
 .hero {
   position: relative;
-  min-height: calc(100svh - 82px);
+  min-height: auto;
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: minmax(0, 920px);
   align-items: center;
-  gap: 70px;
-  padding-block: 80px 90px;
+  justify-content: start;
+  padding-block: 115px 125px;
 }
 .hero::before {
   position: absolute;
-  right: 42%;
+  right: 0;
   bottom: 0;
   left: 0;
   height: 1px;
@@ -195,7 +193,7 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
 .hero-index { position: absolute; right: 0; bottom: 26px; color: var(--faint); font-size: 9px; letter-spacing: 0.18em; }
 @keyframes dial-spin { to { transform: rotate(360deg); } }
 
-.profile, .expertise, .experience, .research, .education, .contact { padding-block: 130px; }
+.profile, .expertise, .projects, .experience, .research, .education, .contact { padding-block: 130px; }
 .section-heading { max-width: 800px; margin-bottom: 62px; }
 .section-heading h2 { margin: 0; font-size: clamp(40px, 5vw, 66px); line-height: 1.06; }
 .split-heading { max-width: none; display: grid; grid-template-columns: 1fr 0.7fr; gap: 90px; align-items: end; }
@@ -222,6 +220,37 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
 .expertise-card h3 { margin: 65px 0 22px; font-family: var(--font-display); font-size: 29px; font-weight: 500; line-height: 1.2; }
 .expertise-card > p { color: var(--muted); }
 .card-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 34px; }
+
+.projects { border-bottom: 1px solid var(--line); }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.project-card {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 34px;
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(17, 24, 32, 0.96), rgba(9, 13, 17, 0.96));
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.project-card:hover { transform: translateY(-4px); border-color: rgba(243, 107, 53, 0.42); }
+.project-meta { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--orange); font-size: 10px; letter-spacing: 0.14em; }
+.project-meta i { color: var(--faint); font-style: normal; text-align: right; }
+.project-gauge {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  align-self: flex-end;
+  margin: 45px 2px 32px 0;
+  border: 1px solid rgba(231, 170, 85, 0.25);
+  border-top-color: var(--orange);
+  border-radius: 50%;
+}
+.project-gauge::before { position: absolute; inset: 14px; content: ""; border: 1px dashed rgba(238, 242, 245, 0.18); border-radius: 50%; }
+.project-gauge span { position: absolute; top: 50%; left: 50%; width: 36px; height: 1px; background: var(--orange); transform: rotate(-32deg); transform-origin: left center; box-shadow: 0 0 10px rgba(243, 107, 53, 0.55); }
+.project-card h3 { margin-bottom: 18px; font-family: var(--font-display); font-size: 27px; font-weight: 500; line-height: 1.2; }
+.project-card > p { color: var(--muted); font-size: 14px; }
 
 .experience { border-bottom: 1px solid var(--line); }
 .timeline { border-top: 1px solid var(--line); }
@@ -292,6 +321,8 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
   .profile-layout { grid-template-columns: 0.25fr 1.75fr; gap: 35px; }
   .expertise-grid { grid-template-columns: 1fr; }
   .expertise-card { min-height: 370px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card { min-height: 390px; }
   .research-grid { grid-template-columns: 1fr; }
   .innovation-card { min-height: 430px; }
   .education-grid { grid-template-columns: 1fr 1fr; }
@@ -310,7 +341,7 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
   .button-row { flex-direction: column; }
   .button { width: 100%; }
   .hero-instrument { width: 100%; }
-  .profile, .expertise, .experience, .research, .education, .contact { padding-block: 90px; }
+  .profile, .expertise, .projects, .experience, .research, .education, .contact { padding-block: 90px; }
   .section-heading { margin-bottom: 45px; }
   .profile-layout { grid-template-columns: 1fr; }
   .profile-rule { width: 42%; }
@@ -320,6 +351,7 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
   .stat:last-child { border-bottom: 0; }
   .expertise { padding-inline: 16px; }
   .expertise-card { min-height: 410px; padding: 28px; }
+  .project-card { min-height: 440px; padding: 28px; }
   .timeline-item { grid-template-columns: 1fr; gap: 20px; }
   .timeline-content h3 { font-size: 25px; }
   .research-feature { min-height: 680px; padding: 30px 28px 155px; }
