@@ -63,13 +63,14 @@ const content = {
     projectsLabel: "Selected Projects",
     projectsTitle: ["Engineering work,", "measured by outcomes."],
     projectsIntro:
-      "From hands-on vehicle restoration to global validation programs, electrified powertrains, and open energy-modeling research.",
+      "Projects that move from first idea to finished result—uniting hands-on craftsmanship, rigorous validation, and engineering judgment.",
     featuredProject: {
       n: "P / 01",
-      status: "RECENTLY COMPLETED",
-      title: "Tiffany Thunderbird Restoration",
-      text: "A hands-on restoration and recommissioning of a classic Ford Thunderbird, bringing the car from a stripped body and chassis through suspension work, refinishing, panel fit, chrome installation, and final assembly.",
-      tags: ["Classic Restoration", "Chassis & Suspension", "Body & Paint", "Final Assembly"],
+      status: "RESTORATION COMPLETE",
+      kicker: "From bare metal to a road-ready icon.",
+      title: "Tiffany Thunderbird — Rebuilt by Hand",
+      text: "Adam rebuilt this classic Ford Thunderbird one system at a time—restoring the body, refreshing the chassis and suspension, aligning every panel, and bringing its signature Tiffany-blue finish and chrome details back to life. The result is more than a restored car; it is craftsmanship made tangible.",
+      tags: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension", "Final Assembly"],
       images: [
         {
           src: "./thunderbird/thunderbird-finished.jpg",
@@ -477,7 +478,7 @@ export default function Home() {
               <span>{t.featuredProject.n}</span>
               <i>{t.featuredProject.status}</i>
             </div>
-            <p className="project-feature__kicker">Latest build</p>
+            <p className="project-feature__kicker">{t.featuredProject.kicker}</p>
             <h3>{t.featuredProject.title}</h3>
             <p>{t.featuredProject.text}</p>
             <div className="card-tags">
