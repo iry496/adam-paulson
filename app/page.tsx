@@ -317,16 +317,174 @@ const content = {
   },
 } as const;
 
+const galleryFilters = [
+  "Classic Restoration",
+  "Hands-On Craftsmanship",
+  "Chassis & Suspension",
+  "Final Assembly",
+] as const;
+
+type GalleryFilter = (typeof galleryFilters)[number];
+type ThunderbirdMedia = {
+  kind: "image" | "video";
+  src: string;
+  poster?: string;
+  captions?: string;
+  title: string;
+  alt: string;
+  filters: readonly GalleryFilter[];
+};
+
+const thunderbirdMedia: readonly ThunderbirdMedia[] = [
+  {
+    kind: "image",
+    src: "./thunderbird/thunderbird-finished.jpg",
+    title: "The Thunderbird, complete",
+    alt: "Completed turquoise Ford Thunderbird in the workshop",
+    filters: ["Classic Restoration", "Final Assembly"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/thunderbird-restoration.jpg",
+    title: "Front body restoration",
+    alt: "Adam Paulson working on the stripped front body of the Thunderbird",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/thunderbird-adam.jpg",
+    title: "Adam with the finished build",
+    alt: "Adam Paulson standing beside the completed Thunderbird",
+    filters: ["Classic Restoration", "Final Assembly"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/hood-open.jpg",
+    title: "Final checks under the hood",
+    alt: "Thunderbird with its hood open during final workshop checks",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Final Assembly"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/engine-bay-stripped.jpg",
+    title: "Engine bay stripped for restoration",
+    alt: "Stripped Thunderbird engine bay and front chassis during restoration",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/bodywork.jpg",
+    title: "Panel and body preparation",
+    alt: "Thunderbird front body panels prepared for refinishing",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/undercarriage-work.jpg",
+    title: "Hands-on undercarriage work",
+    alt: "Adam Paulson working underneath the Thunderbird",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/side-work.jpg",
+    title: "Mechanical assembly in progress",
+    alt: "Adam Paulson beside the Thunderbird during mechanical assembly",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/suspension-work.jpg",
+    title: "Front suspension rebuild",
+    alt: "Adam Paulson rebuilding the Thunderbird front suspension",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/front-assembly.jpg",
+    title: "Front-end assembly",
+    alt: "Thunderbird front-end assembly work in the garage",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension", "Final Assembly"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/rear-chrome.jpg",
+    title: "Chrome and lighting details",
+    alt: "Rear chrome bumper and taillight assembly on the Thunderbird",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Final Assembly"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/team-garage.jpg",
+    title: "The build team",
+    alt: "Three members of the Thunderbird build team standing in the garage",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Final Assembly"],
+  },
+  {
+    kind: "image",
+    src: "./thunderbird/gallery/finished-team.jpg",
+    title: "A finished build worth celebrating",
+    alt: "Adam Paulson and a teammate with the completed Thunderbird",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Final Assembly"],
+  },
+  {
+    kind: "video",
+    src: "./thunderbird/video/road-test.m4v",
+    poster: "./thunderbird/posters/road-test.jpg",
+    captions: "./thunderbird/captions/road-test.vtt",
+    title: "On the road again",
+    alt: "Video of the completed Thunderbird driving on the street",
+    filters: ["Classic Restoration", "Final Assembly"],
+  },
+  {
+    kind: "video",
+    src: "./thunderbird/video/engine-bay.m4v",
+    poster: "./thunderbird/posters/engine-bay.jpg",
+    captions: "./thunderbird/captions/engine-bay.vtt",
+    title: "Engine-bay walkthrough",
+    alt: "Video walkthrough of the Thunderbird engine bay",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Final Assembly"],
+  },
+  {
+    kind: "video",
+    src: "./thunderbird/video/chassis-refinish.m4v",
+    poster: "./thunderbird/posters/chassis-refinish.jpg",
+    captions: "./thunderbird/captions/chassis-refinish.vtt",
+    title: "Chassis refinishing",
+    alt: "Video of refinishing work inside the Thunderbird chassis",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Chassis & Suspension"],
+  },
+  {
+    kind: "video",
+    src: "./thunderbird/video/rear-assembly.m4v",
+    poster: "./thunderbird/posters/rear-assembly.jpg",
+    captions: "./thunderbird/captions/rear-assembly.vtt",
+    title: "Rear assembly and fitment",
+    alt: "Video of rear lighting and trim assembly on the Thunderbird",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Final Assembly"],
+  },
+];
+
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [galleryFilter, setGalleryFilter] = useState<GalleryFilter>("Classic Restoration");
   const driveTrackRef = useRef<HTMLDivElement>(null);
   const driveTrailRef = useRef<HTMLSpanElement>(null);
   const driveCarRef = useRef<HTMLImageElement>(null);
+  const galleryCloseRef = useRef<HTMLButtonElement>(null);
   const t = content.en;
+
+  const visibleThunderbirdMedia = thunderbirdMedia.filter((item) => item.filters.includes(galleryFilter));
+
+  const openGallery = (filter: GalleryFilter) => {
+    setGalleryFilter(filter);
+    setGalleryOpen(true);
+  };
 
   useEffect(() => {
     const track = driveTrackRef.current;
@@ -359,6 +517,23 @@ export default function Home() {
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
   }, []);
+
+  useEffect(() => {
+    if (!galleryOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setGalleryOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    galleryCloseRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [galleryOpen]);
 
   return (
     <main id="top">
@@ -481,9 +656,23 @@ export default function Home() {
             <p className="project-feature__kicker">{t.featuredProject.kicker}</p>
             <h3>{t.featuredProject.title}</h3>
             <p>{t.featuredProject.text}</p>
-            <div className="card-tags">
-              {t.featuredProject.tags.map((tag) => <span key={tag}>{tag}</span>)}
+            <div className="card-tags project-tag-buttons">
+              {t.featuredProject.tags.map((tag) => (
+                <button
+                  className="project-tag-button"
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => openGallery(tag)}
+                  key={tag}
+                >
+                  {tag}<span aria-hidden="true">↗</span>
+                </button>
+              ))}
             </div>
+            <button className="project-gallery-cta" type="button" aria-haspopup="dialog" onClick={() => openGallery("Classic Restoration")}>
+              <span>View the complete build story</span>
+              <strong>13 photos · 4 videos</strong>
+            </button>
           </div>
           <div className="project-feature__gallery" aria-label="Classic Thunderbird restoration gallery">
             {t.featuredProject.images.map((image, index) => (
@@ -493,6 +682,55 @@ export default function Home() {
             ))}
           </div>
         </article>
+        {galleryOpen && (
+          <div className="project-gallery-modal" role="dialog" aria-modal="true" aria-labelledby="thunderbird-gallery-title">
+            <div className="project-gallery-panel">
+              <header className="project-gallery-header">
+                <div>
+                  <p>Complete build story</p>
+                  <h3 id="thunderbird-gallery-title">Classic Thunderbird Restoration</h3>
+                </div>
+                <button ref={galleryCloseRef} className="project-gallery-close" type="button" aria-label="Close Thunderbird gallery" onClick={() => setGalleryOpen(false)}>×</button>
+              </header>
+              <div className="project-gallery-filters" role="group" aria-label="Filter Thunderbird media">
+                {galleryFilters.map((filter) => (
+                  <button
+                    className={galleryFilter === filter ? "is-active" : ""}
+                    type="button"
+                    aria-pressed={galleryFilter === filter}
+                    onClick={() => setGalleryFilter(filter)}
+                    key={filter}
+                  >
+                    {filter}
+                  </button>
+                ))}
+              </div>
+              <div className="project-gallery-summary">
+                <span>{visibleThunderbirdMedia.length} media items</span>
+                <p>Every stage tells part of the story—from the stripped shell and chassis work to final assembly and the first drive.</p>
+              </div>
+              <div className="project-gallery-grid">
+                {visibleThunderbirdMedia.map((media) => (
+                  <figure className={media.kind === "video" ? "project-gallery-item is-video" : "project-gallery-item"} key={media.src}>
+                    {media.kind === "image" ? (
+                      <img src={media.src} alt={media.alt} loading="lazy" />
+                    ) : (
+                      <video controls preload="metadata" poster={media.poster} playsInline aria-label={media.alt}>
+                        <source src={media.src} type="video/mp4" />
+                        <track kind="captions" src={media.captions} srcLang="en" label="English" />
+                        Your browser does not support embedded video.
+                      </video>
+                    )}
+                    <figcaption>
+                      <span>{media.kind === "video" ? "VIDEO" : "PHOTO"}</span>
+                      {media.title}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
         <div className="projects-grid">
           {t.projects.map((project) => (
             <article className="project-card" key={project.n}>

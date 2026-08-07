@@ -34,6 +34,8 @@ test("server-renders Adam Paulson's English portfolio", async () => {
   assert.match(html, /Selected Projects/);
   assert.match(html, /Classic Thunderbird — Rebuilt by Hand/);
   assert.match(html, /From bare metal to a road-ready icon/);
+  assert.match(html, /View the complete build story/);
+  assert.match(html, /13 photos · 4 videos/);
   assert.match(html, /Global Powertrain Durability &amp; Validation/);
   assert.match(html, /src="\.\/adam-banner\.png"/);
   assert.match(html, /src="\.\/sports-car\.png"/);
@@ -48,12 +50,38 @@ test("builds a self-contained GitHub Pages artifact at the project path", async 
   assert.match(html, /src="\/adam-paulson\/assets\/[^"]+\.js"/);
   assert.match(html, /https:\/\/iry496\.github\.io\/adam-paulson\/og\.png/);
 
+  const thunderbirdAssets = [
+    "thunderbird/thunderbird-finished.jpg",
+    "thunderbird/thunderbird-restoration.jpg",
+    "thunderbird/thunderbird-adam.jpg",
+    "thunderbird/gallery/hood-open.jpg",
+    "thunderbird/gallery/engine-bay-stripped.jpg",
+    "thunderbird/gallery/team-garage.jpg",
+    "thunderbird/gallery/bodywork.jpg",
+    "thunderbird/gallery/undercarriage-work.jpg",
+    "thunderbird/gallery/side-work.jpg",
+    "thunderbird/gallery/finished-team.jpg",
+    "thunderbird/gallery/rear-chrome.jpg",
+    "thunderbird/gallery/suspension-work.jpg",
+    "thunderbird/gallery/front-assembly.jpg",
+    "thunderbird/posters/road-test.jpg",
+    "thunderbird/posters/engine-bay.jpg",
+    "thunderbird/posters/chassis-refinish.jpg",
+    "thunderbird/posters/rear-assembly.jpg",
+    "thunderbird/video/road-test.m4v",
+    "thunderbird/video/engine-bay.m4v",
+    "thunderbird/video/chassis-refinish.m4v",
+    "thunderbird/video/rear-assembly.m4v",
+    "thunderbird/captions/road-test.vtt",
+    "thunderbird/captions/engine-bay.vtt",
+    "thunderbird/captions/chassis-refinish.vtt",
+    "thunderbird/captions/rear-assembly.vtt",
+  ];
+
   await Promise.all([
     access(new URL("adam-banner.png", outputRoot)),
     access(new URL("sports-car.png", outputRoot)),
-    access(new URL("thunderbird/thunderbird-finished.jpg", outputRoot)),
-    access(new URL("thunderbird/thunderbird-restoration.jpg", outputRoot)),
-    access(new URL("thunderbird/thunderbird-adam.jpg", outputRoot)),
+    ...thunderbirdAssets.map((asset) => access(new URL(asset, outputRoot))),
     access(new URL("og.png", outputRoot)),
     access(new URL("favicon.svg", outputRoot)),
   ]);
@@ -72,5 +100,6 @@ test("keeps the GitHub Pages workflow aligned with the static build", async () =
   assert.match(workflow, /path: github-dist/);
   assert.match(githubConfig, /base: "\/adam-paulson\/"/);
   assert.match(page, /const t = content\.en/);
+  assert.doesNotMatch(page, /Tiffany/i);
   assert.doesNotMatch(page, /src="\/(?:adam-banner|sports-car)\.png"/);
 });
