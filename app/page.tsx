@@ -63,24 +63,45 @@ const content = {
     projectsLabel: "Selected Projects",
     projectsTitle: ["Engineering work,", "measured by outcomes."],
     projectsIntro:
-      "Representative programs spanning test execution, electrified powertrains, and open energy-modeling research.",
+      "From hands-on vehicle restoration to global validation programs, electrified powertrains, and open energy-modeling research.",
+    featuredProject: {
+      n: "P / 01",
+      status: "RECENTLY COMPLETED",
+      title: "Tiffany Thunderbird Restoration",
+      text: "A hands-on restoration and recommissioning of a classic Ford Thunderbird, bringing the car from a stripped body and chassis through suspension work, refinishing, panel fit, chrome installation, and final assembly.",
+      tags: ["Classic Restoration", "Chassis & Suspension", "Body & Paint", "Final Assembly"],
+      images: [
+        {
+          src: "./thunderbird/thunderbird-finished.jpg",
+          alt: "Completed turquoise Ford Thunderbird in the workshop",
+        },
+        {
+          src: "./thunderbird/thunderbird-restoration.jpg",
+          alt: "Adam Paulson working on the Thunderbird during restoration",
+        },
+        {
+          src: "./thunderbird/thunderbird-adam.jpg",
+          alt: "Adam Paulson standing beside the completed Thunderbird",
+        },
+      ],
+    },
     projects: [
       {
-        n: "P / 01",
+        n: "P / 02",
         status: "VALIDATION PROGRAM",
         title: "Global Powertrain Durability & Validation",
         text: "Led test planning, vehicle execution, anomaly investigation, and cross-functional issue resolution for global powertrain programs—connecting repeatable test evidence to production-quality decisions.",
         tags: ["Durability", "Prototype Vehicles", "Root Cause", "Global Programs"],
       },
       {
-        n: "P / 02",
+        n: "P / 03",
         status: "ELECTRIFIED SYSTEMS",
         title: "Hybrid & Battery-Electric Powertrain Development",
         text: "Supported development and validation across hybrid and BEV platforms, combining high-voltage training, system-level diagnostics, calibration verification, and field-focused technical problem solving.",
         tags: ["Hybrid", "BEV", "High Voltage", "System Integration"],
       },
       {
-        n: "P / 03",
+        n: "P / 04",
         status: "OPEN RESEARCH",
         title: "Transferable Vehicle Energy Prediction",
         text: "Co-developing a physics-guided residual-learning workflow using public Argonne and EPA data with FASTSim to benchmark energy prediction across HEV, PHEV, and EV platforms.",
@@ -450,6 +471,27 @@ export default function Home() {
           </div>
           <p>{t.projectsIntro}</p>
         </div>
+        <article className="project-feature">
+          <div className="project-feature__copy">
+            <div className="project-meta">
+              <span>{t.featuredProject.n}</span>
+              <i>{t.featuredProject.status}</i>
+            </div>
+            <p className="project-feature__kicker">Latest build</p>
+            <h3>{t.featuredProject.title}</h3>
+            <p>{t.featuredProject.text}</p>
+            <div className="card-tags">
+              {t.featuredProject.tags.map((tag) => <span key={tag}>{tag}</span>)}
+            </div>
+          </div>
+          <div className="project-feature__gallery" aria-label="Tiffany Thunderbird restoration gallery">
+            {t.featuredProject.images.map((image, index) => (
+              <figure className={index === 0 ? "project-feature__image project-feature__image--main" : "project-feature__image"} key={image.src}>
+                <img src={image.src} alt={image.alt} />
+              </figure>
+            ))}
+          </div>
+        </article>
         <div className="projects-grid">
           {t.projects.map((project) => (
             <article className="project-card" key={project.n}>

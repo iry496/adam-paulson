@@ -32,6 +32,7 @@ test("server-renders Adam Paulson's English portfolio", async () => {
   assert.match(html, /Adam Paulson/);
   assert.match(html, /Automotive Engineering Leader/);
   assert.match(html, /Selected Projects/);
+  assert.match(html, /Tiffany Thunderbird Restoration/);
   assert.match(html, /Global Powertrain Durability &amp; Validation/);
   assert.match(html, /src="\.\/adam-banner\.png"/);
   assert.match(html, /src="\.\/sports-car\.png"/);
@@ -49,6 +50,9 @@ test("builds a self-contained GitHub Pages artifact at the project path", async 
   await Promise.all([
     access(new URL("adam-banner.png", outputRoot)),
     access(new URL("sports-car.png", outputRoot)),
+    access(new URL("thunderbird/thunderbird-finished.jpg", outputRoot)),
+    access(new URL("thunderbird/thunderbird-restoration.jpg", outputRoot)),
+    access(new URL("thunderbird/thunderbird-adam.jpg", outputRoot)),
     access(new URL("og.png", outputRoot)),
     access(new URL("favicon.svg", outputRoot)),
   ]);
