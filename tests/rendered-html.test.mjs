@@ -35,7 +35,7 @@ test("server-renders Adam Paulson's English portfolio", async () => {
   assert.match(html, /Classic Thunderbird — Rebuilt by Hand/);
   assert.match(html, /From bare metal to a road-ready icon/);
   assert.match(html, /View the complete build story/);
-  assert.match(html, /13 photos · 4 videos/);
+  assert.match(html, /13 photos · 5 videos/);
   assert.match(html, /Global Powertrain Durability &amp; Validation/);
   assert.match(html, /src="\.\/adam-banner\.png"/);
   assert.match(html, /src="\.\/sports-car\.png"/);
@@ -68,14 +68,17 @@ test("builds a self-contained GitHub Pages artifact at the project path", async 
     "thunderbird/posters/engine-bay.jpg",
     "thunderbird/posters/chassis-refinish.jpg",
     "thunderbird/posters/rear-assembly.jpg",
+    "thunderbird/posters/door-lock-polishing.jpg",
     "thunderbird/video/road-test.m4v",
     "thunderbird/video/engine-bay.m4v",
     "thunderbird/video/chassis-refinish.m4v",
     "thunderbird/video/rear-assembly.m4v",
+    "thunderbird/video/door-lock-polishing.m4v",
     "thunderbird/captions/road-test.vtt",
     "thunderbird/captions/engine-bay.vtt",
     "thunderbird/captions/chassis-refinish.vtt",
     "thunderbird/captions/rear-assembly.vtt",
+    "thunderbird/captions/door-lock-polishing.vtt",
   ];
 
   await Promise.all([

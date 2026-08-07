@@ -463,6 +463,15 @@ const thunderbirdMedia: readonly ThunderbirdMedia[] = [
     alt: "Video of rear lighting and trim assembly on the Thunderbird",
     filters: ["Classic Restoration", "Hands-On Craftsmanship", "Final Assembly"],
   },
+  {
+    kind: "video",
+    src: "./thunderbird/video/door-lock-polishing.m4v",
+    poster: "./thunderbird/posters/door-lock-polishing.jpg",
+    captions: "./thunderbird/captions/door-lock-polishing.vtt",
+    title: "Polishing the stainless-steel door locks",
+    alt: "Video of Adam Paulson polishing stainless-steel Thunderbird door-lock hardware",
+    filters: ["Classic Restoration", "Hands-On Craftsmanship", "Final Assembly"],
+  },
 ];
 
 function Arrow() {
@@ -671,7 +680,7 @@ export default function Home() {
             </div>
             <button className="project-gallery-cta" type="button" aria-haspopup="dialog" onClick={() => openGallery("Classic Restoration")}>
               <span>View the complete build story</span>
-              <strong>13 photos · 4 videos</strong>
+              <strong>13 photos · 5 videos</strong>
             </button>
           </div>
           <div className="project-feature__gallery" aria-label="Classic Thunderbird restoration gallery">
