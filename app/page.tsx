@@ -182,7 +182,7 @@ const content = {
     contactTitle: ["Let’s solve the", "next hard problem."],
     contactText:
       "Open to conversations about automotive engineering leadership, powertrain validation, vehicle diagnostics, product quality, and next-generation mobility.",
-    email: "Email Adam",
+    email: "apaul3129@gmail.com",
     linkedin: "LinkedIn",
     location: "Long Beach, California",
     footer: "Automotive Engineering · Validation · Diagnostics · Product Quality",

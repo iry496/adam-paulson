@@ -37,6 +37,8 @@ test("server-renders Adam Paulson's English portfolio", async () => {
   assert.match(html, /View the complete build story/);
   assert.match(html, /13 photos · 5 videos/);
   assert.match(html, /Global Powertrain Durability &amp; Validation/);
+  assert.match(html, /mailto:apaul3129@gmail\.com/);
+  assert.match(html, />apaul3129@gmail\.com/);
   assert.match(html, /src="\.\/adam-banner\.png"/);
   assert.match(html, /src="\.\/sports-car\.png"/);
 });
