@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const content = {
   en: {
@@ -301,7 +301,42 @@ function Arrow() {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const driveTrackRef = useRef<HTMLDivElement>(null);
+  const driveTrailRef = useRef<HTMLSpanElement>(null);
+  const driveCarRef = useRef<HTMLImageElement>(null);
   const t = content.en;
+
+  useEffect(() => {
+    const track = driveTrackRef.current;
+    const trail = driveTrailRef.current;
+    const car = driveCarRef.current;
+    if (!track || !trail || !car) return;
+
+    let animationFrame = 0;
+    const updateDrive = () => {
+      const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / scrollRange));
+      const availableTravel = Math.max(0, track.clientWidth - car.offsetWidth);
+      const carPosition = progress * availableTravel;
+
+      car.style.transform = `translate3d(${carPosition}px, -50%, 0)`;
+      trail.style.width = `${Math.min(track.clientWidth, carPosition + car.offsetWidth * 0.45)}px`;
+      animationFrame = 0;
+    };
+
+    const requestUpdate = () => {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateDrive);
+    };
+
+    updateDrive();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    return () => {
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
 
   return (
     <main id="top">
@@ -332,6 +367,16 @@ export default function Home() {
           </button>
         </div>
       </header>
+
+      <div className="scroll-drive" aria-hidden="true">
+        <span className="scroll-drive__label">START</span>
+        <div className="scroll-drive__track" ref={driveTrackRef}>
+          <span className="scroll-drive__line" />
+          <span className="scroll-drive__trail" ref={driveTrailRef} />
+          <img className="scroll-drive__car" ref={driveCarRef} src="/sports-car.png" alt="" />
+        </div>
+        <span className="scroll-drive__label scroll-drive__label--finish">FINISH</span>
+      </div>
 
       <section className="top-banner" aria-label="Adam Paulson — Automotive Engineering, Validation, and Diagnostics">
         <img src="/adam-banner.png" alt="Adam Paulson — Automotive Engineering, Validation, and Diagnostics" />

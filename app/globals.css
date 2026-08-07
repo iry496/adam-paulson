@@ -72,6 +72,67 @@ button { color: inherit; font: inherit; }
 .nav a:hover, .nav a:focus-visible { color: var(--ink); }
 .header-actions { display: flex; align-items: center; gap: 18px; }
 .menu-toggle { display: none; border: 0; background: none; }
+section[id] { scroll-margin-top: 152px; }
+
+.scroll-drive {
+  position: fixed;
+  top: 82px;
+  right: 0;
+  left: 0;
+  z-index: 19;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(238, 242, 245, 0.12);
+  background: rgba(8, 11, 15, 0.84);
+  backdrop-filter: blur(16px);
+  pointer-events: none;
+}
+.scroll-drive__label {
+  width: 44px;
+  flex: 0 0 auto;
+  color: var(--faint);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.scroll-drive__label--finish { text-align: right; }
+.scroll-drive__track { position: relative; height: 100%; flex: 1; min-width: 0; }
+.scroll-drive__line,
+.scroll-drive__trail {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.scroll-drive__line { right: 0; background: rgba(238, 242, 245, 0.16); }
+.scroll-drive__line::after {
+  position: absolute;
+  inset: -3px 0;
+  content: "";
+  background: repeating-linear-gradient(90deg, transparent 0 36px, rgba(238, 242, 245, 0.16) 36px 37px);
+}
+.scroll-drive__trail {
+  width: 0;
+  background: linear-gradient(90deg, rgba(243, 107, 53, 0.25), var(--orange));
+  box-shadow: 0 0 10px rgba(243, 107, 53, 0.25);
+}
+.scroll-drive__car {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: clamp(112px, 10vw, 164px);
+  height: auto;
+  display: block;
+  transform: translate3d(0, -50%, 0);
+  transform-origin: center;
+  filter: drop-shadow(0 7px 7px rgba(0, 0, 0, 0.75));
+  will-change: transform;
+}
 
 .top-banner {
   width: 100%;
@@ -336,6 +397,10 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
   .brand > span:last-child { display: none; }
   .nav { top: 71px; }
   .header-actions { gap: 10px; }
+  section[id] { scroll-margin-top: 132px; }
+  .scroll-drive { top: 72px; height: 48px; gap: 6px; padding-inline: 10px; }
+  .scroll-drive__label { width: 32px; font-size: 6px; letter-spacing: 0.1em; }
+  .scroll-drive__car { width: 102px; }
   .hero { padding-top: 70px; }
   h1 { font-size: clamp(45px, 13vw, 64px); }
   .button-row { flex-direction: column; }
@@ -369,5 +434,6 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .dial-outer { animation: none; }
+  .scroll-drive { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
