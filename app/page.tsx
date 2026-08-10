@@ -7,10 +7,10 @@ const content = {
     nav: [
       ["About", "about"],
       ["Expertise", "expertise"],
-      ["Projects", "projects"],
       ["Experience", "experience"],
       ["Research", "research"],
       ["Education", "education"],
+      ["Projects", "projects"],
       ["Contact", "contact"],
     ],
     eyebrow: "Senior Mercedes-Benz Engineer · 18 Years · Long Beach, California",
@@ -196,6 +196,7 @@ const content = {
       ["經歷", "experience"],
       ["研究", "research"],
       ["學歷", "education"],
+      ["專案", "projects"],
       ["聯絡", "contact"],
     ],
     eyebrow: "Mercedes-Benz 資深工程師 · 18 年 · 加州長灘",
@@ -648,6 +649,82 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="experience section-shell" id="experience">
+        <div className="section-heading split-heading">
+          <div>
+            <p className="section-label">{t.experienceLabel}</p>
+            <h2>{t.experienceTitle[0]} <em>{t.experienceTitle[1]}</em></h2>
+          </div>
+          <p>{t.experienceIntro}</p>
+        </div>
+        <div className="timeline">
+          {t.roles.map((role, index) => (
+            <article className="timeline-item" key={role.period + role.role}>
+              <div className="timeline-meta">
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <time>{role.period}</time>
+              </div>
+              <div className="timeline-content">
+                <h3>{role.role}</h3>
+                <p className="org">{role.org}</p>
+                <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="research section-shell" id="research">
+        <div className="section-heading">
+          <p className="section-label">{t.researchLabel}</p>
+          <h2>{t.researchTitle[0]} <em>{t.researchTitle[1]}</em></h2>
+        </div>
+        <div className="research-grid">
+          <article className="research-feature">
+            <div className="research-kicker"><span>{t.researchStatus}</span><i>R / 01</i></div>
+            <h3>{t.researchName}</h3>
+            <p>{t.researchText}</p>
+            <div className="research-tags">{t.researchTags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            <div className="energy-trace" aria-hidden="true">
+              {Array.from({ length: 24 }).map((_, i) => <i key={i} style={{ height: `${18 + ((i * 17) % 54)}%` }} />)}
+            </div>
+          </article>
+          <article className="innovation-card">
+            <span className="award-year">2025</span>
+            <div className="patent-mark"><span>IP</span></div>
+            <h3>{t.innovationTitle}</h3>
+            <p>{t.innovationText}</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="education section-shell" id="education">
+        <div className="section-heading split-heading">
+          <div>
+            <p className="section-label">{t.educationLabel}</p>
+            <h2>{t.educationTitle[0]} <em>{t.educationTitle[1]}</em></h2>
+          </div>
+        </div>
+        <div className="education-grid">
+          <div className="degree-list">
+            {t.degrees.map(([year, degree, school]) => (
+              <article key={degree}>
+                <span>{year}</span>
+                <div><h3>{degree}</h3><p>{school}</p></div>
+              </article>
+            ))}
+          </div>
+          <div className="training-block">
+            <h3>{t.certTitle}</h3>
+            <div className="training-list">{t.certs.map((cert) => <span key={cert}>{cert}</span>)}</div>
+          </div>
+          <div className="tools-block">
+            <h3>{t.toolsTitle}</h3>
+            <div className="tool-cloud">{t.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+          </div>
+        </div>
+      </section>
+
       <section className="projects section-shell" id="projects">
         <div className="section-heading split-heading">
           <div>
@@ -750,82 +827,6 @@ export default function Home() {
               <div className="card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section className="experience section-shell" id="experience">
-        <div className="section-heading split-heading">
-          <div>
-            <p className="section-label">{t.experienceLabel}</p>
-            <h2>{t.experienceTitle[0]} <em>{t.experienceTitle[1]}</em></h2>
-          </div>
-          <p>{t.experienceIntro}</p>
-        </div>
-        <div className="timeline">
-          {t.roles.map((role, index) => (
-            <article className="timeline-item" key={role.period + role.role}>
-              <div className="timeline-meta">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <time>{role.period}</time>
-              </div>
-              <div className="timeline-content">
-                <h3>{role.role}</h3>
-                <p className="org">{role.org}</p>
-                <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="research section-shell" id="research">
-        <div className="section-heading">
-          <p className="section-label">{t.researchLabel}</p>
-          <h2>{t.researchTitle[0]} <em>{t.researchTitle[1]}</em></h2>
-        </div>
-        <div className="research-grid">
-          <article className="research-feature">
-            <div className="research-kicker"><span>{t.researchStatus}</span><i>R / 01</i></div>
-            <h3>{t.researchName}</h3>
-            <p>{t.researchText}</p>
-            <div className="research-tags">{t.researchTags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            <div className="energy-trace" aria-hidden="true">
-              {Array.from({ length: 24 }).map((_, i) => <i key={i} style={{ height: `${18 + ((i * 17) % 54)}%` }} />)}
-            </div>
-          </article>
-          <article className="innovation-card">
-            <span className="award-year">2025</span>
-            <div className="patent-mark"><span>IP</span></div>
-            <h3>{t.innovationTitle}</h3>
-            <p>{t.innovationText}</p>
-          </article>
-        </div>
-      </section>
-
-      <section className="education section-shell" id="education">
-        <div className="section-heading split-heading">
-          <div>
-            <p className="section-label">{t.educationLabel}</p>
-            <h2>{t.educationTitle[0]} <em>{t.educationTitle[1]}</em></h2>
-          </div>
-        </div>
-        <div className="education-grid">
-          <div className="degree-list">
-            {t.degrees.map(([year, degree, school]) => (
-              <article key={degree}>
-                <span>{year}</span>
-                <div><h3>{degree}</h3><p>{school}</p></div>
-              </article>
-            ))}
-          </div>
-          <div className="training-block">
-            <h3>{t.certTitle}</h3>
-            <div className="training-list">{t.certs.map((cert) => <span key={cert}>{cert}</span>)}</div>
-          </div>
-          <div className="tools-block">
-            <h3>{t.toolsTitle}</h3>
-            <div className="tool-cloud">{t.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
-          </div>
         </div>
       </section>
 

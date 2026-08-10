@@ -42,6 +42,18 @@ test("server-renders Adam Paulson's English portfolio", async () => {
   assert.match(html, />apaul3129@gmail\.com/);
   assert.match(html, /src="\.\/adam-banner\.png"/);
   assert.match(html, /src="\.\/sports-car\.png"/);
+
+  const experienceTab = html.indexOf('href="#experience"');
+  const educationTab = html.indexOf('href="#education"');
+  const projectsTab = html.indexOf('href="#projects"');
+  const contactTab = html.indexOf('href="#contact"');
+  assert.ok(experienceTab < educationTab && educationTab < projectsTab && projectsTab < contactTab);
+
+  const experienceSection = html.indexOf('id="experience"');
+  const educationSection = html.indexOf('id="education"');
+  const projectsSection = html.indexOf('id="projects"');
+  const contactSection = html.indexOf('id="contact"');
+  assert.ok(experienceSection < educationSection && educationSection < projectsSection && projectsSection < contactSection);
 });
 
 test("builds a self-contained GitHub Pages artifact at the project path", async () => {
@@ -94,9 +106,10 @@ test("builds a self-contained GitHub Pages artifact at the project path", async 
 });
 
 test("keeps the GitHub Pages workflow aligned with the static build", async () => {
-  const [workflow, page, githubConfig] = await Promise.all([
+  const [workflow, page, styles, githubConfig] = await Promise.all([
     readFile(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8"),
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../vite.github.config.ts", import.meta.url), "utf8"),
   ]);
 
@@ -108,4 +121,5 @@ test("keeps the GitHub Pages workflow aligned with the static build", async () =
   assert.match(page, /const t = content\.en/);
   assert.doesNotMatch(page, /Tiffany/i);
   assert.doesNotMatch(page, /src="\/(?:adam-banner|sports-car)\.png"/);
+  assert.match(styles, /\.eyebrow\s*\{[^}]*font-size:\s*clamp\(13px, 1\.15vw, 16px\)/s);
 });
