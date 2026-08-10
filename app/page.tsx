@@ -620,10 +620,13 @@ export default function Home() {
           </div>
         </div>
         <div className="stats-grid">
-          {t.stats.map(([value, label]) => (
-            <div className="stat" key={label}>
-              <strong>{value}</strong>
-              <span>{label}</span>
+          {t.stats.map(([value, label], index) => (
+            <div className={`stat stat--${["engineering", "validation", "innovation"][index]}`} key={label}>
+              <div className="stat-graphic" aria-hidden="true"><i /><i /><i /></div>
+              <div className="stat-copy">
+                <strong>{value}</strong>
+                <span>{label}</span>
+              </div>
             </div>
           ))}
         </div>

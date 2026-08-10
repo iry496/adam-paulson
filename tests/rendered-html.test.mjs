@@ -42,6 +42,9 @@ test("server-renders Adam Paulson's English portfolio", async () => {
   assert.match(html, />apaul3129@gmail\.com/);
   assert.match(html, /src="\.\/adam-banner\.png"/);
   assert.match(html, /src="\.\/sports-car\.png"/);
+  assert.match(html, /stat--engineering/);
+  assert.match(html, /stat--validation/);
+  assert.match(html, /stat--innovation/);
 
   const experienceTab = html.indexOf('href="#experience"');
   const educationTab = html.indexOf('href="#education"');

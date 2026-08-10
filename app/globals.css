@@ -273,10 +273,146 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
 .profile-copy { columns: 2; column-gap: 55px; }
 .profile-copy p { break-inside: avoid; color: #c1cad1; font-size: 17px; }
 .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 80px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stat { padding: 28px 32px; border-right: 1px solid var(--line); }
+.stat {
+  position: relative;
+  min-height: 190px;
+  display: flex;
+  align-items: flex-start;
+  padding: 34px 38px;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  background: radial-gradient(circle at 82% 25%, rgba(243, 107, 53, 0.07), transparent 34%);
+  transition: background 220ms ease;
+}
+.stat:hover { background-color: rgba(255, 255, 255, 0.018); }
 .stat:last-child { border: 0; }
-.stat strong { display: block; color: var(--orange); font-family: var(--font-display); font-size: 38px; font-weight: 500; }
-.stat span { color: var(--muted); font-size: 12px; }
+.stat-copy { position: relative; z-index: 1; }
+.stat strong { display: block; color: var(--orange); font-family: var(--font-display); font-size: clamp(40px, 3.4vw, 54px); font-weight: 500; line-height: 1; }
+.stat-copy span { display: block; margin-top: 18px; color: var(--muted); font-size: 13px; }
+.stat-graphic {
+  position: absolute;
+  top: 30px;
+  right: 34px;
+  width: 74px;
+  height: 74px;
+  color: rgba(171, 183, 193, 0.5);
+}
+
+/* Generic engineering gauge — deliberately brand-neutral. */
+.stat--engineering .stat-graphic {
+  border: 1px solid currentColor;
+  border-bottom-color: rgba(243, 107, 53, 0.72);
+  border-radius: 50%;
+}
+.stat--engineering .stat-graphic::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-top: 1px solid rgba(243, 107, 53, 0.5);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+.stat--engineering .stat-graphic i:first-child {
+  position: absolute;
+  left: 36px;
+  bottom: 35px;
+  width: 27px;
+  height: 1px;
+  background: var(--orange);
+  transform: rotate(-38deg);
+  transform-origin: left center;
+}
+.stat--engineering .stat-graphic i:nth-child(2) {
+  position: absolute;
+  left: 32px;
+  bottom: 31px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+}
+.stat--engineering .stat-graphic i:last-child {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Diagnostic trace for validation and testing. */
+.stat--validation .stat-graphic {
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(171, 183, 193, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(171, 183, 193, 0.1) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+.stat--validation .stat-graphic i:first-child {
+  position: absolute;
+  inset: 21px 10px;
+  background: var(--orange);
+  clip-path: polygon(0 50%, 18% 50%, 28% 10%, 42% 88%, 54% 34%, 66% 50%, 100% 50%, 100% 54%, 64% 54%, 55% 42%, 42% 100%, 28% 24%, 20% 54%, 0 54%);
+}
+.stat--validation .stat-graphic i:nth-child(2) {
+  position: absolute;
+  left: 9px;
+  bottom: 8px;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+}
+.stat--validation .stat-graphic i:last-child {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #66d79a;
+  box-shadow: 0 0 8px rgba(102, 215, 154, 0.65);
+}
+
+/* Abstract patent document and seal — no manufacturer marks. */
+.stat--innovation .stat-graphic {
+  width: 56px;
+  height: 70px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.stat--innovation .stat-graphic::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+  background: #0b1015;
+}
+.stat--innovation .stat-graphic::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(243, 107, 53, 0.25);
+}
+.stat--innovation .stat-graphic i {
+  position: absolute;
+  left: 10px;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+.stat--innovation .stat-graphic i:first-child { top: 18px; }
+.stat--innovation .stat-graphic i:nth-child(2) { top: 28px; }
+.stat--innovation .stat-graphic i:last-child { top: 38px; width: 17px; }
 
 .expertise { width: 100%; max-width: none; padding-inline: max(24px, calc((100vw - 1360px) / 2)); background: var(--night-2); }
 .expertise .section-heading { width: min(1180px, 100%); margin-inline: auto; }
@@ -596,8 +732,9 @@ h1 em, h2 em { display: block; color: var(--orange); font-weight: 400; }
   .profile-rule { width: 42%; }
   .profile-copy { columns: 1; }
   .stats-grid { grid-template-columns: 1fr; }
-  .stat { border-right: 0; border-bottom: 1px solid var(--line); }
+  .stat { min-height: 170px; padding: 30px 28px; border-right: 0; border-bottom: 1px solid var(--line); }
   .stat:last-child { border-bottom: 0; }
+  .stat-graphic { top: 24px; right: 26px; transform: scale(0.9); transform-origin: top right; }
   .expertise { padding-inline: 16px; }
   .expertise-card { min-height: 410px; padding: 28px; }
   .project-card { min-height: 440px; padding: 28px; }
