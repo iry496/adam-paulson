@@ -30,7 +30,8 @@ test("server-renders Adam Paulson's English portfolio", async () => {
 
   const html = await response.text();
   assert.match(html, /Adam Paulson/);
-  assert.match(html, /Automotive Engineering Leader/);
+  assert.match(html, /Senior Mercedes-Benz Engineer · 18 Years/);
+  assert.match(html, />18<\/strong><span>Years at Mercedes-Benz R&amp;D NA/);
   assert.match(html, /Selected Projects/);
   assert.match(html, /Classic Thunderbird — Rebuilt by Hand/);
   assert.match(html, /From bare metal to a road-ready icon/);

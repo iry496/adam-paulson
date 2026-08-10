@@ -13,7 +13,7 @@ const content = {
       ["Education", "education"],
       ["Contact", "contact"],
     ],
-    eyebrow: "Automotive Engineering Leader · Long Beach, California",
+    eyebrow: "Senior Mercedes-Benz Engineer · 18 Years · Long Beach, California",
     heroTitle: ["Engineering vehicles.", "Resolving the hard problems."],
     heroText:
       "Powertrain development, validation, and technical leadership across gasoline, hybrid, and battery-electric platforms.",
@@ -33,7 +33,7 @@ const content = {
     ],
     stats: [
       ["18+", "Years in automotive engineering"],
-      ["17+", "Years at Mercedes-Benz R&D NA"],
+      ["18", "Years at Mercedes-Benz R&D NA"],
       ["2025", "Inventor & patent filer"],
     ],
     expertiseLabel: "Core Expertise",
@@ -198,7 +198,7 @@ const content = {
       ["學歷", "education"],
       ["聯絡", "contact"],
     ],
-    eyebrow: "汽車工程領導者 · 加州長灘",
+    eyebrow: "Mercedes-Benz 資深工程師 · 18 年 · 加州長灘",
     heroTitle: ["打造更好的車輛。", "解決最棘手的問題。"],
     heroText: "橫跨汽油、油電與純電平台的動力系統開發、測試驗證與技術領導。",
     heroTags: ["動力系統驗證", "車輛診斷", "品質系統"],
@@ -217,7 +217,7 @@ const content = {
     ],
     stats: [
       ["18+", "汽車工程年資"],
-      ["17+", "Mercedes-Benz 北美研發年資"],
+      ["18", "Mercedes-Benz 北美研發年資"],
       ["2025", "發明人與專利申請者"],
     ],
     expertiseLabel: "核心專長",
